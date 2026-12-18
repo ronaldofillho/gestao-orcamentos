@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "admin:init": "tsx scripts/init-admin-local.ts",
-    "test:postgres": "RUN_POSTGRES_TESTS=1 vitest run tests/postgres.integration.test.ts tests/stock-postgres.integration.test.ts",
+    "test:postgres": "RUN_POSTGRES_TESTS=1 vitest run tests/postgres.integration.test.ts tests/stock-postgres.integration.test.ts tests/pagination-postgres.integration.test.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "test:local-auth": "RUN_APP_TESTS=1 vitest run tests/local-auth.integration.test.ts"
   },

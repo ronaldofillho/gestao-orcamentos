@@ -39,7 +39,7 @@ Guarde a senha temporária exibida uma única vez e não a compartilhe. Abra `ht
 
 ## 5. Usar a aplicação
 
-O administrador pode criar contas na tela **Usuários** e entregar as senhas temporárias por canal seguro. No **Catálogo**, cadastre os itens e valores; clique na miniatura para ampliar a imagem do item. Em **Orçamentos**, crie um orçamento, inclua itens e quantidades e emita a versão quando estiver pronta. Versões emitidas podem ser consultadas e exportadas em PDF ou Excel; para alterar uma emissão, crie uma nova versão.
+O administrador pode criar contas na tela **Usuários** e entregar as senhas temporárias por canal seguro. No **Catálogo**, cadastre os itens e valores; clique na miniatura para ampliar a imagem do item. Para acompanhar quantidades, ative **Controlar estoque** no item. Em **Estoque**, use **Movimentar estoque** para registrar o saldo inicial contado, as entradas, os ajustes ou as solicitações de retirada. Retiradas só reduzem o saldo após aprovação do responsável pelo setor. Em **Orçamentos**, crie um orçamento, inclua itens e quantidades e emita a versão quando estiver pronta. Versões emitidas podem ser consultadas e exportadas em PDF ou Excel; para alterar uma emissão, crie uma nova versão.
 
 As pessoas na rede devem usar exatamente o mesmo endereço configurado em `APP_ORIGIN`. Se não conseguirem conectar, confirme que o servidor está ligado, que todos estão na rede autorizada, que a porta TCP 3000 está liberada no firewall e que `docker compose ps` mostra a aplicação ativa. Se o login falhar com erro de origem, confira o endereço do navegador e `APP_ORIGIN`. Após cinco tentativas de senha incorreta, aguarde 15 minutos.
 

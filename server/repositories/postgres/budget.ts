@@ -6,9 +6,12 @@ const fields = `id, code, identification, project, responsible, status, current_
 export function normalizeBudget(row: Record<string, unknown>): Record<string, unknown> & { currentVersion: number, revision: number, subtotalCents: number, additionalCents: number, totalCents: number } {
   return { ...row, currentVersion: safeInteger(row.currentVersion), revision: safeInteger(row.revision), subtotalCents: safeInteger(row.subtotalCents), additionalCents: safeInteger(row.additionalCents), totalCents: safeInteger(row.totalCents) }
 }
-export async function listBudgets() {
-  const { rows } = await postgres().query(`SELECT ${fields} FROM budgets ORDER BY created_at DESC LIMIT 500`)
-  return rows.map(normalizeBudget)
+export async function listBudgets(options: { page: number, pageSize: number, search: string }) {
+  const db = postgres()
+  const filter = `WHERE ($1 = '' OR strpos(lower(code),lower($1)) > 0 OR strpos(lower(identification),lower($1)) > 0 OR strpos(lower(project),lower($1)) > 0 OR strpos(lower(responsible),lower($1)) > 0)`
+  const count = await db.query(`SELECT count(*)::int AS total FROM budgets ${filter}`, [options.search])
+  const { rows } = await db.query(`SELECT ${fields} FROM budgets ${filter} ORDER BY created_at DESC, id DESC LIMIT $2 OFFSET $3`, [options.search, options.pageSize, (options.page - 1) * options.pageSize])
+  return { items: rows.map(normalizeBudget), total: count.rows[0].total, page: options.page }
 }
 export async function getBudget(id: string) {
   const { rows } = await postgres().query(`SELECT ${fields} FROM budgets WHERE id::text=$1`, [id])

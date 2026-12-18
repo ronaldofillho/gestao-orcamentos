@@ -6,7 +6,7 @@ Autenticação local usa hash scrypt com salt aleatório e sessões opacas persi
 
 A inicialização do primeiro administrador usa script local controlado e trava no banco, com senha temporária aleatória; não há seed de senha fixa. A conta deve trocar a senha no primeiro acesso. O banco e as APIs devem ser submetidos a testes integrados antes da implantação.
 
-Usuários e orçamentos retornam até 500 registros filtrados na interface. Catálogo e estoque usam paginação no servidor; o catálogo oferece busca por descrição, fabricante e modelo, e o estoque por descrição. A criação do orçamento incrementa o contador anual na mesma transação. A revisão numérica impede sobrescrita silenciosa de rascunhos; composição e transições de versão bloqueiam a linha do orçamento em transação. Versões emitidas preservam seus snapshots e não têm API de edição. PDF e XLSX são gerados sob demanda com dados validados da versão emitida.
+Catálogo, orçamentos, usuários e estoque usam paginação no servidor, com 10, 25 ou 50 registros por página. As buscas são executadas no banco sobre todos os registros. A criação do orçamento incrementa o contador anual na mesma transação. A revisão numérica impede sobrescrita silenciosa de rascunhos; composição e transições de versão bloqueiam a linha do orçamento em transação. Versões emitidas preservam seus snapshots e não têm API de edição. PDF e XLSX são gerados sob demanda com dados validados da versão emitida.
 
 `compose.yaml` prepara aplicação, migrações e PostgreSQL em rede privada. A porta da aplicação é vinculada somente a localhost para uso com proxy reverso HTTPS da infraestrutura. A configuração ainda precisa ser validada na VM e homologada; não considera a VPN substituta de HTTPS.
 

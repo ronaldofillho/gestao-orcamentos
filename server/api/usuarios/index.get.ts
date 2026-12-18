@@ -1,7 +1,11 @@
-import { postgres } from '../../utils/postgres'
+import { z } from 'zod'
+import { pageSchema, pageSizeSchema, searchSchema } from '../../../shared/pagination'
+import { listUsers } from '../../services/users'
 import { requireUser } from '../../utils/security'
+import { validate } from '../../utils/validate'
+const schema = z.object({ page: pageSchema, pageSize: pageSizeSchema, search: searchSchema, adminsOnly: z.enum(['true', 'false']).default('false') })
 export default defineEventHandler(async event => {
   await requireUser(event, { admin: true })
-  const result = await postgres().query('SELECT id,name,email,role,active,must_change_password AS "mustChangePassword" FROM app_users ORDER BY name LIMIT 500')
-  return result.rows
+  const query = validate(schema, getQuery(event))
+  return listUsers({ ...query, adminsOnly: query.adminsOnly === 'true' })
 })
