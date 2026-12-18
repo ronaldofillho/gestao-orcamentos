@@ -1,0 +1,7 @@
+# Complemento para testes locais: não usar na VM ou com dados reais.
+name: gestao-orcamentos-local
+services:
+  app:
+    environment:
+      ALLOW_INSECURE_LOCAL: '1'
+      APP_ORIGIN: http://127.0.0.1:3000

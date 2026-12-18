@@ -1,0 +1,23 @@
+# Banco isolado para desenvolvimento e validação da migração interna.
+# Este arquivo é exclusivo para testes e não é implantação de produção.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: gestao_testes
+      POSTGRES_USER: gestao_testes
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Defina POSTGRES_TEST_PASSWORD para o banco de testes}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+      - ./database/init-test.sh:/docker-entrypoint-initdb.d/001_business.sh:ro
+      - ./database/migrations/001_business.sql:/migrations/001_business.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gestao_testes -d gestao_testes"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+volumes:
+  postgres_test_data:

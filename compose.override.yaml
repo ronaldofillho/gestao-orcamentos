@@ -1,0 +1,7 @@
+# Configuração automática para testes; não usar em produção.
+name: gestao-orcamentos-local
+services:
+  app:
+    environment:
+      ALLOW_INSECURE_LOCAL: '1'
+      ALLOW_INSECURE_LAN: '1'

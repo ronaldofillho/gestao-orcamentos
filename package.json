@@ -1,0 +1,42 @@
+{
+  "name": "gestao-orcamentos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "admin:init": "tsx scripts/init-admin-local.ts",
+    "test:postgres": "RUN_POSTGRES_TESTS=1 vitest run tests/postgres.integration.test.ts tests/stock-postgres.integration.test.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "test:local-auth": "RUN_APP_TESTS=1 vitest run tests/local-auth.integration.test.ts"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "nuxt": "^4.6.4",
+    "pdfkit": "^0.20.2",
+    "pg": "^8.23.1",
+    "vue": "^3.5.0",
+    "vuetify": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint-config": "^1.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.14.0",
+    "sass": "^1.80.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.14"
+  },
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  }
+}

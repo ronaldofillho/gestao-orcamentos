@@ -1,0 +1,7 @@
+# Somente testes com dados fictícios em rede confiável. HTTP não é criptografado.
+services:
+  app:
+    environment:
+      APP_ORIGIN: http://10.252.8.115:3000
+      ALLOW_INSECURE_LOCAL: '0'
+      ALLOW_INSECURE_LAN: '1'
